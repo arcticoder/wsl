@@ -50,3 +50,4 @@
 - `open_project` of a 3MF that carries its own start G-code is refused (`blocked_by_remote_api_policy`); the user must open it in the window or tick Preferences > Remote API > Allow script edits (not touched).
 - The orcaslicer-mcp bridge processes (`uvx orcaslicer-mcp`) can be killed safely; they restart on the next tool call.
 
+- 2026-11-30: after a power cut the relaunched Orca had stock presets again (see runbook section L); `get_config` takes a `keys` list (the full dump is several hundred lines); `new_project` returned `not_reachable` for a moment after the relaunch while `load_model` worked; a 3MF import keeps its build orientation; `arrange_plate` may overlap bounding boxes of an upright tall part and a flat part.
