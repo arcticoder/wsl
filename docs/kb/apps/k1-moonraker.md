@@ -1,4 +1,4 @@
-# Creality K1 (K1-FA35, 192.168.1.70) -> Moonraker + Mainsail/Fluidd (2026-11-07)
+# Creality K1 (K1-FA35, 192.168.1.75 (was .70 until 2026-12-01; the router assigns it: if silent, try neighbours)) -> Moonraker + Mainsail/Fluidd (2026-11-07)
 Creds: CREALITY_IP_ADDRESS / CREALITY_ROOT_USERNAME / CREALITY_ROOT_PASSWORD in repo .env (value-only; never print).
 SSH: root, password auth only. Use SSH_ASKPASS helper (no sshpass installed). Pipe stdin for file uploads
   (don't redirect </dev/null when piping data).

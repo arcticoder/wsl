@@ -2,7 +2,7 @@
 
 Audience: Claude, at the start of every printing session. Goal: the user plugs in, says go, and the print starts within minutes, with no troubleshooting or repeated levelling inside the print window. Built from the 2026-11-09 evening session, where about 30 minutes of a 2.5 h window went to a wrong Orca build, a stuck API port, a hot nozzle over the plate, two bed-level runs and two Wi-Fi drops.
 
-Hard rules (user): nothing heats or prints without the user's explicit request in that message; PLA only; filament choice is mine to advise before the window; keep the riser vents closed unless told. Machine and paths: K1 at 192.168.1.70 (Moonraker :7125, Mainsail :8081); Orca Remote API 127.0.0.1:13130; connection notes in `kb/apps/k1-moonraker.md` and `kb/apps/orcaslicer-mcp-fork.md`.
+Hard rules (user): nothing heats or prints without the user's explicit request in that message; PLA only; filament choice is mine to advise before the window; keep the riser vents closed unless told. Machine and paths: K1 at 192.168.1.75 (was .70 until 2026-12-01; the router assigns it: if silent, try neighbours) (Moonraker :7125, Mainsail :8081); Orca Remote API 127.0.0.1:13130; connection notes in `kb/apps/k1-moonraker.md` and `kb/apps/orcaslicer-mcp-fork.md`.
 
 ## A. Before the window (no printer, no user needed)
 
