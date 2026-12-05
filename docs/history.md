@@ -238,3 +238,26 @@ Both apps are updated and running, and the jlcone deb is deleted.
 **KB.** I updated `docs/kb/apps/orcaslicer-mcp-fork.md`, added `docs/kb/apps/jlcone.md`, and indexed it in `docs/kb/README.md`. Those changes are uncommitted for you to review.
 <!-- ------ -->
 ---
+I can't finish this from here: the `.migrate` files and the disabled Cockpit file are in a root-owned directory, and sudo needs a password I can't enter in this session. Here is the fix to run yourself. It moves the files out rather than deleting them, so it can be undone.
+
+```bash
+mkdir -p ~/apt-sources-backup
+sudo mv /etc/apt/sources.list.d/*.list.migrate \
+        /etc/apt/sources.list.d/pitti-ubuntu-cockpit-files-noble.sources.disabled-no-resolute \
+        ~/apt-sources-backup/
+sudo apt update
+```
+
+**What the notices mean and why this is safe**
+
+- **The five `*.list.migrate` files** (webmin, zotero, github-cli, cuda-wsl, nvidia-container-toolkit) are byte-for-byte copies of the live `.list` files beside them. The release-upgrade tool left them behind, and apt skips any file whose extension it doesn't recognize. Moving them out changes nothing that apt reads.
+- **`pitti-ubuntu-cockpit-files-noble.sources.disabled-no-resolute`** is already set to `Enabled: no`, so apt was ignoring it anyway. It's moved, not deleted, in case you want the Cockpit PPA back.
+- **`Notice: Some packages may have been kept back due to phasing`** is not an error. Ubuntu is rolling some updates out gradually, and apt holds those packages back until their rollout reaches your machine. There is nothing to fix. To take them now, run `sudo apt -o APT::Get::Always-Include-Phased-Updates=true upgrade`, or just wait for the next normal update.
+
+I left the `.distUpgrade` backups and the `microsoft*.list.disabled` files in place because apt doesn't flag them and they're harmless.
+
+If you want me to do the cleanup once you've unlocked sudo for this session, say so and I'll run the same moves.
+
+Written for: you, the person running the apt commands.
+<!-- ------ -->
+---
