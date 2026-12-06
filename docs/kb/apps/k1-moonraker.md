@@ -124,3 +124,5 @@ SSH: root, password auth only. Use SSH_ASKPASS helper (no sshpass installed). Pi
 - Warm re-mesh after replacing the plate: spread 1.56 mm, columns 0.09-0.18 mm mean (clean); `PRINT_PREPARED` then upload `print=true` started the print with the nozzle already at 227 C.
 
 - 2026-11-29: after the user switches the K1 on, `curl` to Moonraker (7125) stayed silent for about a minute although the Wi-Fi came up; ping answered a little later and then `server/info` returned 200. Cold state read: `standby`, bed 20.5 C, nozzle 21.2 C, `idle_timeout` Ready, unhomed. Totals on that day: 25 jobs, `total_print_time` 96 242 s (26.7 h) since Moonraker's install.
+
+- 2026-12-05: G28 sets the nozzle target to 135 C and leaves the nozzle touching the plate. An `M104 S225` posted while homing is still running is overridden (target stayed 135; nozzle cooled to 169 C); send `M109 S225` after homing ends. For a colour purge raise the head (`G1 Z60 F600`) so the strand is visible. Fast start after a normal start in the same boot (`M140 S60`, wait, `PRINT_PREPARED`, upload `print=true`) worked. Details: `docs/print-session-runbook.md`.
